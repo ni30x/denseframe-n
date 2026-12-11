@@ -21,8 +21,10 @@ jobs:
           java-version: 17
           cache: gradle
 
-      - name: Set up Android SDK & NDK
-        uses: android-actions/setup-android@v3
+      - name: Accept Android SDK licenses
+        run: |
+          set -o pipefail
+          yes | sdkmanager --licenses > /dev/null || true
 
       - name: Make gradlew executable
         run: chmod +x gradlew
